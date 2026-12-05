@@ -91,7 +91,7 @@ export class ThermostatAccessory extends DummyAccessory<ThermostatConfig> {
         validValues: this.validTargetStates,
       })
       .onGet(this.getTargetState.bind(this))
-      .onSet(this.setTargetState.bind(this));
+      .onSet(async (value) => this.setTargetState(value));
 
     this.minTemp = dependency.config.minimumTemperature !== undefined ? toCelsius(dependency.config.minimumTemperature, this.units) : DEFAULT_MINIMUM;
     this.maxTemp = dependency.config.maximumTemperature !== undefined ? toCelsius(dependency.config.maximumTemperature, this.units) : DEFAULT_MAXIMUM;
@@ -102,7 +102,7 @@ export class ThermostatAccessory extends DummyAccessory<ThermostatConfig> {
 
     this.service.getCharacteristic(this.homekit.Characteristic.TargetTemperature)
       .onGet(this.getTargetTemperature.bind(this))
-      .onSet(this.setTargetTemperature.bind(this))
+      .onSet(async (value) => this.setTargetTemperature(value))
       .setProps({ minValue: this.minTemp, maxValue: this.maxTemp });
 
     this.initializeThermostat();

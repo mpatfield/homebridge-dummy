@@ -26,7 +26,7 @@ export class LockAccessory extends DummyAccessory<LockConfig> {
 
     this.service.getCharacteristic(this.homekit.Characteristic.LockTargetState)
       .onGet(this.getState.bind(this))
-      .onSet(this.setState.bind(this));
+      .onSet(async (value) => this.setState(value));
 
     this.service.getCharacteristic(this.homekit.Characteristic.LockCurrentState)
       .onGet(this.getState.bind(this));

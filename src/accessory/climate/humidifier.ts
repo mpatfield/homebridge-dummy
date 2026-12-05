@@ -48,7 +48,7 @@ export class HumidifierAccessory extends DummyAccessory<HumidifierConfig> {
 
     this.service.getCharacteristic(this.homekit.Characteristic.Active)
       .onGet(async () => this.state)
-      .onSet(this.setState.bind(this));
+      .onSet(async (value) => this.setState(value));
 
     this.service.getCharacteristic(this.homekit.Characteristic.CurrentRelativeHumidity)
       .onGet(async () => this.currentHumidity);

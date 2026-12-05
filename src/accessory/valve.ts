@@ -44,7 +44,7 @@ export class ValveAccessory extends DummyAccessory<ValveConfig> {
 
     this.service.getCharacteristic(this.homekit.Characteristic.Active)
       .onGet(this.getState.bind(this))
-      .onSet(this.setState.bind(this));
+      .onSet(async (value) => this.setState(value));
 
     this.service.getCharacteristic(this.homekit.Characteristic.InUse)
       .onGet(this.getState.bind(this));

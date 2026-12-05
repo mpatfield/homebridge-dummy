@@ -48,7 +48,7 @@ export abstract class PositionAccessory<C extends PositionConfig = PositionConfi
 
     this.service.getCharacteristic(this.targetCharacteristic)
       .onGet(this.getTargetPosition.bind(this))
-      .onSet(this.setTargetPosition.bind(this));
+      .onSet(async (value) => this.setTargetPosition(value));
 
     this.service.getCharacteristic(this.currentCharacteristic)
       .onGet(this.getCurrentPosition.bind(this));

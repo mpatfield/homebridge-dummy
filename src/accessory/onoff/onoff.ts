@@ -29,7 +29,7 @@ export abstract class OnOffAccessory<C extends OnOffConfig = OnOffConfig> extend
     this.ifHomeKit(() => {
       this.service.getCharacteristic(this.homekit.Characteristic.On)
         .onGet(this.getOn.bind(this))
-        .onSet(this.setOn.bind(this));
+        .onSet(async (value) => this.setOn(value));
     });
 
     this.initializeOn();
