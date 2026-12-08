@@ -2,7 +2,7 @@
 
 All notable changes to homebridge-dummy will be documented in this file.
 
-## 2.1.7-beta.0 ()
+## 2.1.7 (2026-12-08)
 
 ### Changed
 - Updated dependencies
