@@ -101,7 +101,6 @@
     "@types/express": "^5.0.3",
     "@types/lodash.merge": "^4.6.9",
     "@types/node-persist": "^3.1.8",
-    "@types/suncalc": "^1.9.2",
     "@types/tail": "^2.2.3",
     "homebridge": "^2.0.0",
     "jiti": "^2.5.1",
