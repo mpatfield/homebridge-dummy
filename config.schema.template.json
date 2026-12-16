@@ -704,7 +704,7 @@
           "port": {
             "type": "number"
           },
-          "host": {
+          "hostname": {
             "type": "string"
           },
           "keyPath": {

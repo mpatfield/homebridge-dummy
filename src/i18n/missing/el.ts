@@ -61,7 +61,7 @@ const el = {
   },
 
   webhook: {
-    badHost: 'Host for the webhook server must be a string, but was %s. Ignoring', // type
+    badHostname: 'Host name for the webhook server must be a string, but was %s. Falling back to default.', // type
     startedOnHost: 'Webhook server listening on %s port %s', // host, port number
   },
 };

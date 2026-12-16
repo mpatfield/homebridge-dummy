@@ -303,7 +303,7 @@ const de = {
   },
 
   webhook: {
-    badHost: 'Host for the webhook server must be a string, but was %s. Ignoring', // type
+    badHostname: 'Host name for the webhook server must be a string, but was %s. Falling back to default.', // type
     badPort: 'Port for the webhook server must be a number. Falling back to default %d', // number
     badSSL: 'Failed to load SSL credentials. Falling back to http…',
     badSSLParameter: 'SSL parameter %s should be %s, but was %s', // parameter name, type, type
