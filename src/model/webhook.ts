@@ -83,6 +83,11 @@ export class WebhookManager {
       this.config.port = DEFAULT_PORT;
     }
 
+    if (this.config.host !== undefined && typeof this.config.host !== 'string') {
+      log.error(strings.webhook.badHost, `'${typeof this.config.host}'`);
+      this.config.host = undefined;
+    }
+
     for (const keyString of ['key', 'cert', 'pfx', 'passphrase']) {
       const key = keyString as keyof WebhookConfig;
       if (this.config[key] !== undefined && typeof this.config[key] !== 'string') {
@@ -111,6 +116,7 @@ export class WebhookManager {
       return;
     }
 
+    const port = this.config.port ?? DEFAULT_PORT;
     const exp = express();
     exp.use(express.urlencoded({ extended: true }));
     exp.use(express.json());
@@ -136,9 +142,16 @@ export class WebhookManager {
 
         if (credentials !== undefined) {
 
-          this.server = createServer(credentials, exp).listen(this.config.port, () => {
-            this.log.always(`${strings.webhook.started} (https)`, this.config.port);
-          });
+          const httpsServer = createServer(credentials, exp);
+          if (this.config.host !== undefined) {
+            this.server = httpsServer.listen(port, this.config.host, () => {
+              this.logStarted('https', port);
+            });
+          } else {
+            this.server = httpsServer.listen(port, () => {
+              this.logStarted('https', port);
+            });
+          }
 
           return;
         }
@@ -149,9 +162,23 @@ export class WebhookManager {
 
     }
 
-    this.server = exp.listen(this.config.port, () => {
-      this.log.always(`${strings.webhook.started} (http)`, this.config.port);
-    });
+    if (this.config.host !== undefined) {
+      this.server = exp.listen(port, this.config.host, () => {
+        this.logStarted('http', port);
+      });
+    } else {
+      this.server = exp.listen(port, () => {
+        this.logStarted('http', port);
+      });
+    }
+  }
+
+  private logStarted(protocol: 'http' | 'https', port: number) {
+    if (this.config.host !== undefined) {
+      this.log.always(`${strings.webhook.startedOnHost} (${protocol})`, this.config.host, port);
+    } else {
+      this.log.always(`${strings.webhook.started} (${protocol})`, port);
+    }
   }
 
   public teardown() {

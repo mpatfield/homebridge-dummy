@@ -704,6 +704,11 @@
           "port": {
             "type": "number"
           },
+          "host": {
+            "type": "string",
+            "title": "${config.title.webhookHost}",
+            "description": "${config.description.webhookHost}"
+          },
           "keyPath": {
             "type": "string"
           },

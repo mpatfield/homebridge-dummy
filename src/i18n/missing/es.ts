@@ -2,6 +2,10 @@ const es = {
 
   config: {
 
+    description: {
+      webhookHost: 'Address to bind the webhook server to, for example ::1 or a LAN IP. Omit to listen on all interfaces.',
+    },
+
     enumNames: {
       carbonDioxideSensor:'Carbon Dioxide Sensor',
       carbonMonoxideSensor: 'Carbon Monoxide Sensor',
@@ -15,6 +19,7 @@ const es = {
     title: {
       commandActive: 'Active Command',
       commandInactive: 'Inactive Command',
+      webhookHost: 'Webhook Host',
     },
 
   },
@@ -60,6 +65,10 @@ const es = {
 
   },
 
+  webhook: {
+    badHost: 'Host for the webhook server must be a string, but was %s. Ignoring', // type
+    startedOnHost: 'Webhook server listening on %s port %s', // host, port number
+  },
 };
 
 export default es;

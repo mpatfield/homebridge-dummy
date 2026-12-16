@@ -24,7 +24,8 @@ export type LegacyAccessoryConfig = AccessoryConfig & {
 }
 
 export type WebhookConfig = {
-  port?: number
+  port?: number,
+  host?: string,
   disableSSL?: boolean,
   key?: string,
   cert?: string,

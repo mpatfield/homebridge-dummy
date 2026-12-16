@@ -71,6 +71,7 @@ const en = {
       pushTrigger: 'When accessory is set to its opposite (non-default) value',
       random: 'Time will be randomized with the above value as a maximum',
       schedule: 'Sets the accessory to its opposite (non-default) value',
+      webhookHost: 'Address to bind the webhook server to, for example ::1 or a LAN IP. Omit to listen on all interfaces.',
     },
 
     enumNames: {
@@ -242,6 +243,7 @@ const en = {
       type: 'Type',
       units: 'Units',
       valveType: 'Valve Type',
+      webhookHost: 'Webhook Host',
     },
 
     yes: 'Yes',
@@ -443,6 +445,7 @@ const en = {
   },
 
   webhook: {
+    badHost: 'Host for the webhook server must be a string, but was %s. Ignoring', // type
     badPort: 'Port for the webhook server must be a number. Falling back to default %d', // number
     badSSL: 'Failed to load SSL credentials. Falling back to http…',
     badSSLParameter: 'SSL parameter %s should be %s, but was %s', // parameter name, type, type
@@ -456,6 +459,7 @@ const en = {
     received: 'Webhook command received',
     register: '%s adding webhook with id %s and command %s', // accessory name, id, command
     started: 'Webhook server listening on port %s', // port number
+    startedOnHost: 'Webhook server listening on %s port %s', // host, port number
     stopped: 'Webhook server stopped',
     stopping: 'Shutting down webhook server…',
     title: 'Available Webhooks',

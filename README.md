@@ -32,6 +32,26 @@ Features include scheduling to trigger at a specific interval or times, resettin
 
 Visit the [Wiki](https://github.com/mpatfield/homebridge-dummy/wiki) to learn more about available features.
 
+## Webhooks
+
+Enable webhooks on an accessory with `enableWebhook` (or **Enable Webhook** in the config UI). When at least one accessory has webhooks enabled, the plugin starts a webhook server on port `63743`.
+
+By default the server listens on every network interface and uses the same SSL settings as Homebridge UI. Add `webhookConfig` to the top-level platform config to change the port, bind address, or SSL settings. `host` is optional: omit it to keep listening on all interfaces, or set it to an address such as `::1`, `127.0.0.1`, or a LAN IP.
+
+```json
+"webhookConfig": {
+  "port": 63743,
+  "host": "::1",
+  "disableSSL": false,
+  "key": "/path/to/server.key",
+  "cert": "/path/to/server.cert",
+  "pfx": "/path/to/server.pfx",
+  "passphrase": "secret"
+}
+```
+
+See the [Webhooks wiki](https://github.com/mpatfield/homebridge-dummy/wiki/Webhooks) for request formats.
+
 ## Credits
 
 [@jotzet79](https://github.com/sponsors/jotzet79) for German translations

@@ -61,6 +61,7 @@ const de = {
       notification: 'Receive a notification when accessory is set to its opposite (non-default) value. See wiki for help.',
       pushReset: 'When accessory returns to its default value',
       pushTrigger: 'When accessory is set to its opposite (non-default) value',
+      webhookHost: 'Address to bind the webhook server to, for example ::1 or a LAN IP. Omit to listen on all interfaces.',
     },
 
     enumNames: {
@@ -154,6 +155,7 @@ const de = {
       temperatureUnits: 'Temperature Units',
       time: 'Time',
       valveType: 'Valve Type',
+      webhookHost: 'Webhook Host',
     },
 
   },
@@ -303,6 +305,7 @@ const de = {
   },
 
   webhook: {
+    badHost: 'Host for the webhook server must be a string, but was %s. Ignoring', // type
     badPort: 'Port for the webhook server must be a number. Falling back to default %d', // number
     badSSL: 'Failed to load SSL credentials. Falling back to http…',
     badSSLParameter: 'SSL parameter %s should be %s, but was %s', // parameter name, type, type
@@ -313,6 +316,7 @@ const de = {
     missingId: 'Request is missing id',
     missingValue: '`set` requests require a `value`',
     register: '%s adding webhook with id %s and command %s', // accessory name, id, command
+    startedOnHost: 'Webhook server listening on %s port %s', // host, port number
     title: 'Available Webhooks',
     validRange: 'The %s characteristic expects a number value between %s and %s', // command name, number, number
     validValues: 'Valid values for the %s characteristic command are:', // command name
