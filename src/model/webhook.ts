@@ -83,6 +83,11 @@ export class WebhookManager {
       this.config.port = DEFAULT_PORT;
     }
 
+    if (this.config.hostname !== undefined && typeof this.config.hostname !== 'string') {
+      log.error(strings.webhook.badHostname, `'${typeof this.config.hostname}'`);
+      this.config.hostname = undefined;
+    }
+
     for (const keyString of ['key', 'cert', 'pfx', 'passphrase']) {
       const key = keyString as keyof WebhookConfig;
       if (this.config[key] !== undefined && typeof this.config[key] !== 'string') {
@@ -136,8 +141,8 @@ export class WebhookManager {
 
         if (credentials !== undefined) {
 
-          this.server = createServer(credentials, exp).listen(this.config.port, () => {
-            this.log.always(`${strings.webhook.started} (https)`, this.config.port);
+          this.server = createServer(credentials, exp).listen(this.config.port, this.config.hostname, () => {
+            this.logStarted('https');
           });
 
           return;
@@ -146,12 +151,25 @@ export class WebhookManager {
       } catch (err) {
         this.log.error(strings.webhook.badSSL);
       }
-
     }
 
-    this.server = exp.listen(this.config.port, () => {
-      this.log.always(`${strings.webhook.started} (http)`, this.config.port);
-    });
+    if (this.config.hostname !== undefined) {
+      this.server = exp.listen(this.config.port!, this.config.hostname, () => {
+        this.logStarted('http');
+      });
+    } else {
+      this.server = exp.listen(this.config.port, () => {
+        this.logStarted('http');
+      });
+    }
+  }
+
+  private logStarted(protocol: 'http' | 'https') {
+    if (this.config.hostname !== undefined) {
+      this.log.always(`${strings.webhook.startedOnHost} (${protocol})`, this.config.hostname, this.config.port);
+    } else {
+      this.log.always(`${strings.webhook.started} (${protocol})`, this.config.port);
+    }
   }
 
   public teardown() {

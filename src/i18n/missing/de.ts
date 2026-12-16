@@ -303,6 +303,7 @@ const de = {
   },
 
   webhook: {
+    badHostname: 'Host name for the webhook server must be a string, but was %s. Falling back to default.', // type
     badPort: 'Port for the webhook server must be a number. Falling back to default %d', // number
     badSSL: 'Failed to load SSL credentials. Falling back to http…',
     badSSLParameter: 'SSL parameter %s should be %s, but was %s', // parameter name, type, type
@@ -313,6 +314,7 @@ const de = {
     missingId: 'Request is missing id',
     missingValue: '`set` requests require a `value`',
     register: '%s adding webhook with id %s and command %s', // accessory name, id, command
+    startedOnHost: 'Webhook server listening on %s port %s', // host, port number
     title: 'Available Webhooks',
     validRange: 'The %s characteristic expects a number value between %s and %s', // command name, number, number
     validValues: 'Valid values for the %s characteristic command are:', // command name

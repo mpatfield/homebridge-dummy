@@ -60,6 +60,10 @@ const el = {
 
   },
 
+  webhook: {
+    badHostname: 'Host name for the webhook server must be a string, but was %s. Falling back to default.', // type
+    startedOnHost: 'Webhook server listening on %s port %s', // host, port number
+  },
 };
 
 export default el;
