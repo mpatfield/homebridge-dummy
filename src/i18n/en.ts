@@ -71,7 +71,7 @@ const en = {
       pushTrigger: 'When accessory is set to its opposite (non-default) value',
       random: 'Time will be randomized with the above value as a maximum',
       schedule: 'Sets the accessory to its opposite (non-default) value',
-      webhookHost: 'Address to bind the webhook server to, for example ::1 or a LAN IP. Omit to listen on all interfaces.',
+      webhookHost: 'Address to bind the webhook server to, for example 127.0.0.1 or a LAN IP. Omit to listen on all interfaces.',
     },
 
     enumNames: {

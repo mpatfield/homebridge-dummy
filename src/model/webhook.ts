@@ -116,7 +116,6 @@ export class WebhookManager {
       return;
     }
 
-    const port = this.config.port ?? DEFAULT_PORT;
     const exp = express();
     exp.use(express.urlencoded({ extended: true }));
     exp.use(express.json());
@@ -144,12 +143,12 @@ export class WebhookManager {
 
           const httpsServer = createServer(credentials, exp);
           if (this.config.host !== undefined) {
-            this.server = httpsServer.listen(port, this.config.host, () => {
-              this.logStarted('https', port);
+            this.server = httpsServer.listen(this.config.port, this.config.host, () => {
+              this.logStarted('https');
             });
           } else {
-            this.server = httpsServer.listen(port, () => {
-              this.logStarted('https', port);
+            this.server = httpsServer.listen(this.config.port, () => {
+              this.logStarted('https');
             });
           }
 
@@ -163,21 +162,21 @@ export class WebhookManager {
     }
 
     if (this.config.host !== undefined) {
-      this.server = exp.listen(port, this.config.host, () => {
-        this.logStarted('http', port);
+      this.server = exp.listen(this.config.port!, this.config.host, () => {
+        this.logStarted('http');
       });
     } else {
-      this.server = exp.listen(port, () => {
-        this.logStarted('http', port);
+      this.server = exp.listen(this.config.port, () => {
+        this.logStarted('http');
       });
     }
   }
 
-  private logStarted(protocol: 'http' | 'https', port: number) {
+  private logStarted(protocol: 'http' | 'https') {
     if (this.config.host !== undefined) {
-      this.log.always(`${strings.webhook.startedOnHost} (${protocol})`, this.config.host, port);
+      this.log.always(`${strings.webhook.startedOnHost} (${protocol})`, this.config.host, this.config.port);
     } else {
-      this.log.always(`${strings.webhook.started} (${protocol})`, port);
+      this.log.always(`${strings.webhook.started} (${protocol})`, this.config.port);
     }
   }
 

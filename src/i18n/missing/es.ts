@@ -3,7 +3,7 @@ const es = {
   config: {
 
     description: {
-      webhookHost: 'Address to bind the webhook server to, for example ::1 or a LAN IP. Omit to listen on all interfaces.',
+      webhookHost: 'Address to bind the webhook server to, for example 127.0.0.1 or a LAN IP. Omit to listen on all interfaces.',
     },
 
     enumNames: {
