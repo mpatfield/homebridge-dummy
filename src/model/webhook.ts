@@ -141,16 +141,9 @@ export class WebhookManager {
 
         if (credentials !== undefined) {
 
-          const httpsServer = createServer(credentials, exp);
-          if (this.config.hostname !== undefined) {
-            this.server = httpsServer.listen(this.config.port, this.config.hostname, () => {
-              this.logStarted('https');
-            });
-          } else {
-            this.server = httpsServer.listen(this.config.port, () => {
-              this.logStarted('https');
-            });
-          }
+          this.server = createServer(credentials, exp).listen(this.config.port, this.config.hostname, () => {
+            this.logStarted('https');
+          });
 
           return;
         }
@@ -158,7 +151,6 @@ export class WebhookManager {
       } catch (err) {
         this.log.error(strings.webhook.badSSL);
       }
-
     }
 
     if (this.config.hostname !== undefined) {
