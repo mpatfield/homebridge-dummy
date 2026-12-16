@@ -2,7 +2,10 @@
 
 All notable changes to homebridge-dummy will be documented in this file.
 
-## 2.1.7 (2026-12-08)
+## 2.1.8-beta.0 ()
+
+### Added
+- `hostname` option for [Webhooks](https://github.com/mpatfield/homebridge-dummy/wiki/Webhooks) — Thank you for the contribution, [@apearson](https://github.com/sponsors/apearson)!
 
 ### Changed
 - Updated dependencies
@@ -10,6 +13,11 @@ All notable changes to homebridge-dummy will be documented in this file.
 ### Notes
 - ‼️ If upgrading from v0.9.2 or earlier, [READ THIS FIRST](https://github.com/mpatfield/homebridge-dummy/wiki/Migration)
 - Please consider giving this plugin a ⭐️ on [GitHub](https://github.com/mpatfield/homebridge-dummy) if you're finding it useful!
+
+## 2.1.7 (2026-12-08)
+
+### Changed
+- Updated dependencies
 
 ## 2.1.6 (2026-11-24)
 
