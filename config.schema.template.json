@@ -705,9 +705,7 @@
             "type": "number"
           },
           "host": {
-            "type": "string",
-            "title": "${config.title.webhookHost}",
-            "description": "${config.description.webhookHost}"
+            "type": "string"
           },
           "keyPath": {
             "type": "string"

@@ -61,7 +61,6 @@ const de = {
       notification: 'Receive a notification when accessory is set to its opposite (non-default) value. See wiki for help.',
       pushReset: 'When accessory returns to its default value',
       pushTrigger: 'When accessory is set to its opposite (non-default) value',
-      webhookHost: 'Address to bind the webhook server to, for example 127.0.0.1 or a LAN IP. Omit to listen on all interfaces.',
     },
 
     enumNames: {
@@ -155,7 +154,6 @@ const de = {
       temperatureUnits: 'Temperature Units',
       time: 'Time',
       valveType: 'Valve Type',
-      webhookHost: 'Webhook Host',
     },
 
   },

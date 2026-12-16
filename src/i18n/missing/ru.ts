@@ -2,10 +2,6 @@ const ru = {
 
   config: {
 
-    description: {
-      webhookHost: 'Address to bind the webhook server to, for example 127.0.0.1 or a LAN IP. Omit to listen on all interfaces.',
-    },
-
     enumNames: {
       carbonDioxideSensor:'Carbon Dioxide Sensor',
       carbonMonoxideSensor: 'Carbon Monoxide Sensor',
@@ -19,7 +15,6 @@ const ru = {
     title: {
       commandActive: 'Active Command',
       commandInactive: 'Inactive Command',
-      webhookHost: 'Webhook Host',
     },
 
   },
