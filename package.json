@@ -85,7 +85,7 @@
   "dependencies": {
     "arpping": "^4.0.0",
     "axios": "^1.13.2",
-    "cron": "^4.3.2",
+    "cron": "^5.0.0",
     "express": "^5.1.0",
     "fakegato-history": "file:./lib/fakegato-history",
     "homebridge-lib": "^9.0.0",
