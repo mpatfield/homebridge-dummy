@@ -268,8 +268,11 @@ export class Schedule extends Timeout {
 
     this.logIfDesired(this.strings.cron);
 
-    this.cronjob = new CronJob(cron, this.callback);
-    this.cronjob.start();
+    this.cronjob = CronJob.from({
+      cronTime: cron,
+      onTick: this.callback,
+      start: true,
+    });
   }
 
   private saveTimeoutExpiration(value: number | undefined) {
