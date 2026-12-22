@@ -2,7 +2,7 @@
 
 All notable changes to homebridge-dummy will be documented in this file.
 
-## 2.1.8-beta.0 ()
+## 2.1.8-beta.1 ()
 
 ### Added
 - `hostname` option for [Webhooks](https://github.com/mpatfield/homebridge-dummy/wiki/Webhooks) — Thank you for the contribution, [@apearson](https://github.com/sponsors/apearson)!
