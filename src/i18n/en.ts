@@ -322,7 +322,7 @@ const en = {
     invalidCron: '%s schedule has an invalid cron expression %s', // accessory name, cron string
     resume: '%s resuming schedule timer', // accessory name
     sunTime: '%s will trigger at %s', // accessory name, time
-    timeHours: '% will trigger in %s hours', // accessory name, number
+    timeHours: '%s will trigger in %s hours', // accessory name, number
     timeMilliseconds: '%s will trigger in %s milliseconds', // accessory name, number
     timeMinutes: '%s will trigger in %s minutes', // accessory name, number
     timeSeconds: '%s will trigger in %s seconds', // accessory name, number
@@ -414,7 +414,7 @@ const en = {
     invalidCron: '%s sync schedule has an invalid cron expression %s', // accessory name, cron string
     resume: '%s resuming sync schedule timer', // accessory name
     sunTime: '%s will synchronize at %s', // accessory name, time
-    timeHours: '% will synchronize in %s hours', // accessory name, number
+    timeHours: '%s will synchronize in %s hours', // accessory name, number
     timeMilliseconds: '%s will synchronize in %s milliseconds', // accessory name, number
     timeMinutes: '%s will synchronize in %s minutes', // accessory name, number
     timeSeconds: '%s will synchronize in %s seconds', // accessory name, number
