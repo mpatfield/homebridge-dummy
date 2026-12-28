@@ -103,7 +103,7 @@ export default class Limiter extends Timeout {
       this.storeLimit();
     }
 
-    this.timeout = setTimeout(async () => {
+    this.startTimer(async () => {
       this.reset();
       await callback();
     }, Math.max(this.limit.timeRemaining, 0.1 * SECOND));

@@ -138,7 +138,7 @@ export class Schedule extends Timeout {
     super.reset();
 
     const delay = this.delay;
-    this.timeout = setTimeout(async () => {
+    this.startTimer(async () => {
       this.reset();
       await this.callback();
       if (this.config.type !== ScheduleType.TIMEOUT) {

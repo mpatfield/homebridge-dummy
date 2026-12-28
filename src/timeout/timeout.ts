@@ -8,6 +8,9 @@ export const MINUTE = 60 * SECOND;
 export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
 
+// setTimeout stores the delay as a 32-bit signed integer: a longer delay fires after 1 ms
+export const MAX_TIMEOUT = 2 ** 31 - 1;
+
 export type DelayLogStrings = {
   milliseconds: string,
   seconds: string,
@@ -114,6 +117,28 @@ export class Timeout {
 
   private get disableLogging(): boolean {
     return this.dependency.disableLogging;
+  }
+
+  // Same as setTimeout, but a delay above MAX_TIMEOUT waits in several steps.
+  // this.timeout always holds the pending step, so reset() and cancel() still work.
+  protected startTimer(callback: () => void, delay: number) {
+
+    if (delay <= MAX_TIMEOUT) {
+      this.timeout = setTimeout(callback, delay);
+      return;
+    }
+
+    const deadline = Date.now() + delay;
+    const wait = () => {
+      const remaining = deadline - Date.now();
+      if (remaining > MAX_TIMEOUT) {
+        this.timeout = setTimeout(wait, MAX_TIMEOUT);
+      } else {
+        this.timeout = setTimeout(callback, Math.max(remaining, 0));
+      }
+    };
+
+    wait();
   }
 
   protected reset() {
