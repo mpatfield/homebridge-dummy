@@ -76,6 +76,10 @@ export abstract class PositionAccessory<C extends PositionConfig = PositionConfi
     return this.fader?.value ?? this.targetPosition;
   }
 
+  private externalPosition(value: CharacteristicValue): CharacteristicValue {
+    return this.config.invertPosition === true ? 100 - Number(value) : value;
+  }
+
   protected get stateStorageKey() {
     return HKCharacteristicKey.TargetPosition;
   }
@@ -100,9 +104,9 @@ export abstract class PositionAccessory<C extends PositionConfig = PositionConfi
     return [
       new Webhook(this, this.webhookCommand,
         this.webhookValidValues,
-        () => this.targetPosition,
+        () => this.externalPosition(this.targetPosition),
         (value, syncOnly) => {
-          this.setTargetPosition(value, syncOnly);
+          this.setTargetPosition(this.externalPosition(value), syncOnly);
           return this.logTemplateForCV(value).replace('%s', this.displayName);
         },
         this.config.disableLogging),
@@ -145,7 +149,7 @@ export abstract class PositionAccessory<C extends PositionConfig = PositionConfi
 
   private async setTargetPosition(value: CharacteristicValue, syncOnly: boolean = false): Promise<void> {
 
-    const targetPosition = value === this.positionClosed ? this.positionClosed : this.positionOpen;
+    const targetPosition = value;
 
     const stateChanged = this.targetPosition !== targetPosition;
     if (stateChanged) {
@@ -154,18 +158,24 @@ export abstract class PositionAccessory<C extends PositionConfig = PositionConfi
       this.setProperty(this.stateStorageKey, targetPosition);
 
       if (!syncOnly) {
-        if (this.config.commandOpen && targetPosition !== this.positionClosed) {
-          this.executeCommand(this.config.commandOpen);
+        const environmentOverrides = { [this.webhookCommand] : this.externalPosition(targetPosition) };
+
+        if (this.config.commandOpen && targetPosition === this.positionOpen) {
+          this.executeCommand(this.config.commandOpen, environmentOverrides);
         } else if (this.config.commandClose && targetPosition === this.positionClosed) {
-          this.executeCommand(this.config.commandClose);
+          this.executeCommand(this.config.commandClose, environmentOverrides);
+        }
+
+        if (this.config.commandPosition) {
+          this.executeCommand(this.config.commandPosition, environmentOverrides);
         }
       }
 
-      if (this.historyEnabled && targetPosition === this.positionOpen) {
+      if (this.historyEnabled && this.targetPosition === this.positionClosed) {
         incrementTimesOpened(this);
       }
 
-      this.onTargetPositionChanged(this.targetPosition as number, targetPosition);
+      this.onTargetPositionChanged(this.targetPosition as number, targetPosition as number);
     }
 
     this.targetPosition = targetPosition;
@@ -223,7 +233,16 @@ export abstract class PositionAccessory<C extends PositionConfig = PositionConfi
   }
 
   private logTemplateForCV(value: CharacteristicValue): string {
-    return value === this.positionClosed ? strings.position.closed : strings.position.open;
+
+    if (value === this.externalPosition(this.positionClosed)) {
+      return strings.position.closed;
+    }
+
+    if (value === this.externalPosition(this.positionOpen)) {
+      return strings.position.open;
+    }
+
+    return strings.position.current.replace('%d', `${value}`);
   }
 
   protected logPosition(value: CharacteristicValue) {

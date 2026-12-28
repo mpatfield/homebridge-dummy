@@ -201,6 +201,8 @@ export type PositionConfig = DummyConfig & {
   defaultPosition?: Position,
   commandOpen?: string,
   commandClose?: string,
+  commandPosition?: string,
+  invertPosition?: boolean,
 }
 
 export type GarageDoorConfig = PositionConfig & {

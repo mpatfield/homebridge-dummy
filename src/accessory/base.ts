@@ -350,14 +350,14 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
     }
   }
 
-  protected async executeCommand(command: string): Promise<string | undefined> {
+  protected async executeCommand(command: string, envOverrides: { [K in CharacteristicKey]?: CharacteristicValue } = {}): Promise<string | undefined> {
 
     const propertiesEnv = Storage.copy().reduce((accumulator, [identifier, values]) => {
       values.forEach(([key, value]) => {
         identifier = identifier.replace(/[^a-zA-Z0-9]/g, '');
         if (identifier.length) {
           const envKey = `Dummy_${identifier}_${key}`;
-          accumulator[envKey] = String(value);
+          accumulator[envKey] = String(envOverrides[key as CharacteristicKey] ?? value);
         }
       });
       return accumulator;

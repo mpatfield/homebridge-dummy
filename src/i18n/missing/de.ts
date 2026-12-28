@@ -122,11 +122,13 @@ const de = {
       commandActive: 'Active Command',
       commandHumidity: 'Humidity Changed Command',
       commandInactive: 'Inactive Command',
+      commandPosition: 'Position Command',
       commandSync: 'Sync Command',
       condition: 'Condition',
       conditions: 'Trigger Conditions',
       enableHistory: 'Enable History',
       fadeOut: 'Fade Out',
+      invertPosition: 'Invert Position',
       humidifierType: 'Type',
       isDimmer: 'Enable Brightness',
       latitude: 'Latitude',
@@ -189,6 +191,10 @@ const de = {
 
   onOff: {
     badDefault: '%s has invalid default on state %s. Must be one of: %s', // accessory name, input, list of state names
+  },
+
+  position: {
+    current: '%s position is %d', // accessory name, number
   },
 
   reachability: {

@@ -15,8 +15,14 @@ const ru = {
     title: {
       commandActive: 'Active Command',
       commandInactive: 'Inactive Command',
+      commandPosition: 'Position Command',
+      invertPosition: 'Invert Position',
     },
 
+  },
+
+  position: {
+    current: '%s position is %d', // accessory name, number
   },
 
   sensor: {

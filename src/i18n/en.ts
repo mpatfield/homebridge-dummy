@@ -186,6 +186,7 @@ const en = {
       commandOff: 'Off Command',
       commandOn: 'On Command',
       commandOpen: 'Open Command',
+      commandPosition: 'Position Command',
       commandLock: 'Lock Command',
       commands: 'Commands',
       commandSync: 'Sync Command',
@@ -203,6 +204,7 @@ const en = {
       enableWebhook: 'Enable Webhook',
       fadeOut: 'Fade Out',
       groupName: 'Group Name',
+      invertPosition: 'Invert Position',
       humidifierType: 'Type',
       interval: 'Interval',
       isDimmer: 'Enable Brightness',
@@ -304,6 +306,7 @@ const en = {
   position: {
     badDefault: '%s has invalid default position %s. Must be one of: %s', // accessory name, input, list of position names
     closed: '%s is closed', // accessory name
+    current: '%s position is %d', // accessory name, number
     open: '%s is open', // accessory name
   },
 
