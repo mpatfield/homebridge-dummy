@@ -1,3 +1,5 @@
+import { clearTimeout, Timeout as UnlimitedTimeout } from 'unlimited-timeout';
+
 import { DummyAddonDependency } from '../accessory/base.js';
 import { TimeUnits } from '../model/enums.js';
 
@@ -92,7 +94,7 @@ export function getDelay(
 
 export class Timeout {
 
-  protected timeout?: NodeJS.Timeout;
+  protected timeout?: UnlimitedTimeout;
 
   public constructor(protected readonly dependency: DummyAddonDependency) { }
 

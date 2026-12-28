@@ -1,4 +1,5 @@
 import { Timeout } from './timeout.js';
+import { setInterval } from 'unlimited-timeout';
 
 export class Fader extends Timeout {
 

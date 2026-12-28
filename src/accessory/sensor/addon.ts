@@ -1,4 +1,5 @@
 import { CharacteristicValue, Service } from 'homebridge';
+import { setTimeout } from 'unlimited-timeout';
 
 import { DummyAddonDependency, GetHomeKit, OnRecordHistory } from '../base.js';
 

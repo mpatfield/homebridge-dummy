@@ -1,5 +1,6 @@
 import { CronJob, validateCronExpression } from 'cron';
 import * as SunCalc from 'suncalc';
+import { setTimeout } from 'unlimited-timeout';
 
 import { DummyAddonDependency } from '../accessory/base.js';
 

@@ -1,4 +1,5 @@
 import { createHash } from 'crypto';
+import { setTimeout } from 'unlimited-timeout';
 
 import { DAY, getDelay, HOUR, MINUTE, SECOND, Timeout } from './timeout.js';
 
