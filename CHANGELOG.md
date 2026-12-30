@@ -2,7 +2,7 @@
 
 All notable changes to homebridge-dummy will be documented in this file.
 
-## 2.2.0-beta.2 ()
+## 2.2.0-beta.3 ()
 
 ### Added
 - [Position Command](https://github.com/mpatfield/homebridge-dummy/wiki/Commands) for whenever the position of `Door` / `Window` / `WindowCovering` changes
