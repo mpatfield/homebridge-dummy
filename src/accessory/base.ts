@@ -10,7 +10,7 @@ import { ConditionManager } from '../conditions/conditions.js';
 
 import { strings } from '../i18n/i18n.js';
 
-import { AccessoryState, Protocol, TimeUnits } from '../model/enums.js';
+import { AccessoryState, Protocol, SensorBehavior, TimeUnits } from '../model/enums.js';
 import { CharacteristicKey, HomeKitType } from '../model/homekit.js';
 import { History, HistoryEntry, HistoryType } from '../model/history.js';
 import { MATTER_SERIAL_MAX_LEN, MatterClusterKey, MatterType, MatterValue, MatterValueKey } from '../model/matter.js';
@@ -61,7 +61,7 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
   public readonly serialNumber: string;
   public readonly softwareVersion: string = getVersion();
 
-  protected sensor?: SensorAddon;
+  private sensor?: SensorAddon;
 
   public static identifier(config: DummyConfig): string {
     return config.id ?? `${PLATFORM_NAME}:${config.type}:${config.name.replace(/\s+/g,'')}`;
@@ -335,6 +335,12 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
     }
 
     this._limiter?.start(this.autoReset.bind(this));
+
+    if (this.sensor?.behavior === SensorBehavior.MIRROR) {
+      this.sensor.active = true;
+    } else if (this.sensor?.behavior === SensorBehavior.TIMER) {
+      this.sensor.active = false;
+    }
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -347,6 +353,16 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
 
     if (stateChanged) {
       this._notification?.notify(NotificationType.RESET);
+    }
+
+    if (this.sensor?.behavior === SensorBehavior.MIRROR) {
+      this.sensor.active = false;
+    }
+  }
+
+  protected onAutoReset(): void {
+    if (this.sensor?.behavior === SensorBehavior.TIMER) {
+      this.sensor.active = true;
     }
   }
 

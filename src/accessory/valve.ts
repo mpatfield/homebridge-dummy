@@ -211,6 +211,7 @@ export class ValveAccessory extends DummyAccessory<ValveConfig> {
   override async autoReset(): Promise<void> {
     if (this.state !== this.defaultState) {
       await this.setState(this.defaultState);
+      this.onAutoReset();
     }
   }
 

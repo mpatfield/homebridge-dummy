@@ -113,6 +113,7 @@ export class SensorAccessory extends DummyAccessory<SensorConfig> {
   override async autoReset(): Promise<void> {
     if (this.active !== this.defaultState) {
       await this.setActive(this.defaultState);
+      this.onAutoReset();
     }
   }
 }

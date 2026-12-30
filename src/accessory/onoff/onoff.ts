@@ -4,7 +4,7 @@ import { DummyAccessory, DummyAccessoryDependency } from '../base.js';
 
 import { strings } from '../../i18n/i18n.js';
 
-import { OnState, SensorBehavior } from '../../model/enums.js';
+import { OnState } from '../../model/enums.js';
 import { HistoryType } from '../../model/history.js';
 import { HKCharacteristicKey } from '../../model/homekit.js';
 import { MatterClusterKey, MatterValueKey } from '../../model/matter.js';
@@ -134,14 +134,6 @@ export abstract class OnOffAccessory<C extends OnOffConfig = OnOffConfig> extend
       },
     );
 
-    if (this.sensor) {
-      if (this.sensor.behavior === SensorBehavior.MIRROR) {
-        this.sensor.active = this.on !== this.defaultState;
-      } else if (this.sensor.behavior === SensorBehavior.TIMER && this.on !== this.defaultState) {
-        this.sensor.active = false;
-      }
-    }
-
     await this.registerStateChange();
   }
 
@@ -152,9 +144,7 @@ export abstract class OnOffAccessory<C extends OnOffConfig = OnOffConfig> extend
   override async autoReset(): Promise<void> {
     if (this.on !== this.defaultState) {
       await this.setOn(this.defaultState);
-      if (this.sensor?.behavior === SensorBehavior.TIMER) {
-        this.sensor.active = true;
-      }
+      this.onAutoReset();
     }
   }
 

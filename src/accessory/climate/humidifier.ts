@@ -228,6 +228,7 @@ export class HumidifierAccessory extends DummyAccessory<HumidifierConfig> {
   override async autoReset(): Promise<void> {
     if (this.state !== this.defaultState) {
       await this.setState(this.defaultState);
+      this.onAutoReset();
     }
   }
 

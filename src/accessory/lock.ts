@@ -4,7 +4,7 @@ import { DummyAccessory, DummyAccessoryDependency } from './base.js';
 
 import { strings } from '../i18n/i18n.js';
 
-import { LockState, SensorBehavior }  from '../model/enums.js';
+import { LockState }  from '../model/enums.js';
 import { HKCharacteristicKey, HomeKitType } from '../model/homekit.js';
 import { LockConfig } from '../model/types.js';
 import { Values, Webhook } from '../model/webhook.js';
@@ -113,14 +113,6 @@ export class LockAccessory extends DummyAccessory<LockConfig> {
     this.service.updateCharacteristic(this.Characteristic.LockTargetState, this.state);
     this.service.updateCharacteristic(this.Characteristic.LockCurrentState, this.state);
 
-    if (this.sensor) {
-      if (this.sensor.behavior === SensorBehavior.MIRROR) {
-        this.sensor.active = this.state !== this.defaultLockState;
-      } else if (this.sensor.behavior === SensorBehavior.TIMER && this.state !== this.defaultLockState) {
-        this.sensor.active = false;
-      }
-    }
-
     await this.registerStateChange();
   }
 
@@ -133,9 +125,7 @@ export class LockAccessory extends DummyAccessory<LockConfig> {
   override async autoReset(): Promise<void> {
     if (this.state !== this.defaultLockState) {
       await this.setState(this.defaultLockState);
-      if (this.sensor?.behavior === SensorBehavior.TIMER) {
-        this.sensor.active = true;
-      }
+      this.onAutoReset();
     }
   }
 
