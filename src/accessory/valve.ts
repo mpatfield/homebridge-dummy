@@ -203,12 +203,12 @@ export class ValveAccessory extends DummyAccessory<ValveConfig> {
     await this.registerStateChange();
   }
 
-  override async trigger(): Promise<void> {
+  override async autoTrigger(): Promise<void> {
     const opposite = this.defaultState === 0 ? 1 : 0;
     await this.setState(opposite);
   }
 
-  override async reset(): Promise<void> {
+  override async autoReset(): Promise<void> {
     if (this.state !== this.defaultState) {
       await this.setState(this.defaultState);
     }

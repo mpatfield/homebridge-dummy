@@ -220,12 +220,12 @@ export class HumidifierAccessory extends DummyAccessory<HumidifierConfig> {
     this.service.updateCharacteristic(this.Characteristic.CurrentRelativeHumidity, this.currentHumidity);
   }
 
-  override async trigger(): Promise<void> {
+  override async autoTrigger(): Promise<void> {
     const opposite = this.defaultState === 0 ? 1 : 0;
     await this.setState(opposite);
   }
 
-  override async reset(): Promise<void> {
+  override async autoReset(): Promise<void> {
     if (this.state !== this.defaultState) {
       await this.setState(this.defaultState);
     }

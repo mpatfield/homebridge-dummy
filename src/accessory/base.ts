@@ -91,9 +91,9 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
       this.sensor = SensorAddon.new(sensorDependency, this.recordHistory.bind(this), dependency.config.sensor);
     }
 
-    this._schedule = Schedule.new(this.addonDependency, dependency.config.schedule, strings.schedule, 'Schedule', this.trigger.bind(this));
+    this._schedule = Schedule.new(this.addonDependency, dependency.config.schedule, strings.schedule, 'Schedule', this.autoTrigger.bind(this));
 
-    this._autoReset = Schedule.new(this.addonDependency, dependency.config.autoReset, strings.autoReset, 'AutoReset', this.reset.bind(this));
+    this._autoReset = Schedule.new(this.addonDependency, dependency.config.autoReset, strings.autoReset, 'AutoReset', this.autoReset.bind(this));
 
     this._notification = NotificationManager.new(this.addonDependency, dependency.config.notification);
 
@@ -104,7 +104,7 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
     }
 
     dependency.conditionManager.register(name, this.identifier, dependency.config.conditions,
-      this.trigger.bind(this), this._autoReset ? undefined : this.reset.bind(this), dependency.config.disableLogging === true);
+      this.autoTrigger.bind(this), this._autoReset ? undefined : this.autoReset.bind(this), dependency.config.disableLogging === true);
 
 
     if (dependency.protocol !== Protocol.HomeKit) {
@@ -217,9 +217,9 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
     };
   }
 
-  protected abstract trigger(): Promise<void>;
+  protected abstract autoTrigger(): Promise<void>;
 
-  protected abstract reset(): Promise<void>;
+  protected abstract autoReset(): Promise<void>;
 
   public get subtype(): string | undefined {
     return this.service.subtype;
@@ -334,7 +334,7 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
       this._notification?.notify(NotificationType.TRIGGER);
     }
 
-    this._limiter?.start(this.reset.bind(this));
+    this._limiter?.start(this.autoReset.bind(this));
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

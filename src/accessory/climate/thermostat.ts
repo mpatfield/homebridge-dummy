@@ -347,12 +347,12 @@ export class ThermostatAccessory extends DummyAccessory<ThermostatConfig> {
     this.service.updateCharacteristic(this.Characteristic.CurrentTemperature, this.currentTemperature);
   }
 
-  override async trigger(): Promise<void> {
-    throw new Error(`${this.trigger.name} is unsupported for ${ThermostatAccessory.name}`);
+  override async autoTrigger(): Promise<void> {
+    throw new Error(`${this.autoTrigger.name} is unsupported for ${ThermostatAccessory.name}`);
   }
 
-  override async reset(): Promise<void> {
-    throw new Error(`${this.reset.name} is unsupported for ${ThermostatAccessory.name}`);
+  override async autoReset(): Promise<void> {
+    throw new Error(`${this.autoReset.name} is unsupported for ${ThermostatAccessory.name}`);
   }
 
   private stateLogTemplateForCV(value: CharacteristicValue, future: boolean): string {

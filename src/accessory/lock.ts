@@ -124,13 +124,13 @@ export class LockAccessory extends DummyAccessory<LockConfig> {
     await this.registerStateChange();
   }
 
-  override async trigger(): Promise<void> {
+  override async autoTrigger(): Promise<void> {
     const opposite = this.defaultLockState === this.Characteristic.LockTargetState.SECURED ?
       this.Characteristic.LockTargetState.UNSECURED : this.Characteristic.LockTargetState.SECURED;
     await this.setState(opposite);
   }
 
-  override async reset(): Promise<void> {
+  override async autoReset(): Promise<void> {
     if (this.state !== this.defaultLockState) {
       await this.setState(this.defaultLockState);
       if (this.sensor?.behavior === SensorBehavior.TIMER) {

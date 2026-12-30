@@ -218,12 +218,12 @@ export abstract class PositionAccessory<C extends PositionConfig = PositionConfi
     return this.currentPosition;
   }
 
-  override async trigger(): Promise<void> {
+  override async autoTrigger(): Promise<void> {
     const opposite = this.defaultPosition === this.positionClosed ? this.positionOpen : this.positionClosed;
     await this.setTargetPosition(opposite);
   }
 
-  override async reset(): Promise<void> {
+  override async autoReset(): Promise<void> {
     if (this.targetPosition !== this.defaultPosition) {
       await this.setTargetPosition(this.defaultPosition);
       if (this.sensor?.behavior === SensorBehavior.TIMER) {

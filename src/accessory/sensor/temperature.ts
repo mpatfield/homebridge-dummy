@@ -80,12 +80,12 @@ export class TemperatureSensorAccessory extends DummyAccessory<TemperatureSensor
     this.service.updateCharacteristic(this.Characteristic.CurrentTemperature, this.temperature);
   }
 
-  override async trigger(): Promise<void> {
-    throw new Error(`${this.trigger.name} is unsupported for ${TemperatureSensorAccessory.name}`);
+  override async autoTrigger(): Promise<void> {
+    throw new Error(`${this.autoTrigger.name} is unsupported for ${TemperatureSensorAccessory.name}`);
   }
 
-  override async reset(): Promise<void> {
-    throw new Error(`${this.reset.name} is unsupported for ${TemperatureSensorAccessory.name}`);
+  override async autoReset(): Promise<void> {
+    throw new Error(`${this.autoReset.name} is unsupported for ${TemperatureSensorAccessory.name}`);
   }
 
   private temperatureLogTemplateForCV(value: CharacteristicValue): string {

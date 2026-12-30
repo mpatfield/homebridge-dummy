@@ -145,11 +145,11 @@ export abstract class OnOffAccessory<C extends OnOffConfig = OnOffConfig> extend
     await this.registerStateChange();
   }
 
-  override async trigger(): Promise<void> {
+  override async autoTrigger(): Promise<void> {
     await this.setOn(!this.defaultState);
   }
 
-  override async reset(): Promise<void> {
+  override async autoReset(): Promise<void> {
     if (this.on !== this.defaultState) {
       await this.setOn(this.defaultState);
       if (this.sensor?.behavior === SensorBehavior.TIMER) {

@@ -14,11 +14,11 @@ export class ButtonAccessory extends DummyAccessory<ButtonConfig> {
     return HomeKitType.StatelessProgrammableSwitch;
   }
 
-  override async trigger(): Promise<void> {
+  override async autoTrigger(): Promise<void> {
     this.onPress(this.Characteristic.ProgrammableSwitchEvent.SINGLE_PRESS);
   }
 
-  override async reset(): Promise<void> {
+  override async autoReset(): Promise<void> {
   }
 
   public get webhooks(): Webhook[] {

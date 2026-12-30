@@ -65,11 +65,11 @@ export class HumiditySensorAccessory extends DummyAccessory<HumiditySensorConfig
     this.service.updateCharacteristic(this.Characteristic.CurrentRelativeHumidity, this.humidity);
   }
 
-  override async trigger(): Promise<void> {
-    throw new Error(`${this.trigger.name} is unsupported for ${HumiditySensorAccessory.name}`);
+  override async autoTrigger(): Promise<void> {
+    throw new Error(`${this.autoTrigger.name} is unsupported for ${HumiditySensorAccessory.name}`);
   }
 
-  override async reset(): Promise<void> {
-    throw new Error(`${this.reset.name} is unsupported for ${HumiditySensorAccessory.name}`);
+  override async autoReset(): Promise<void> {
+    throw new Error(`${this.autoReset.name} is unsupported for ${HumiditySensorAccessory.name}`);
   }
 }

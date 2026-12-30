@@ -106,11 +106,11 @@ export class SensorAccessory extends DummyAccessory<SensorConfig> {
     this.service.updateCharacteristic(this.sensorCharacteristic, this.active);
   }
 
-  override async trigger(): Promise<void> {
+  override async autoTrigger(): Promise<void> {
     await this.setActive(this.activeState);
   }
 
-  override async reset(): Promise<void> {
+  override async autoReset(): Promise<void> {
     if (this.active !== this.defaultState) {
       await this.setActive(this.defaultState);
     }
