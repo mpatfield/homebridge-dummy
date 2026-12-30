@@ -61,19 +61,19 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
   public readonly serialNumber: string;
   public readonly softwareVersion: string = getVersion();
 
-  private sensor?: SensorAddon;
-
   public static identifier(config: DummyConfig): string {
     return config.id ?? `${PLATFORM_NAME}:${config.type}:${config.name.replace(/\s+/g,'')}`;
   }
 
   private readonly _service?: Service;
 
-  private readonly _schedule?: Schedule;
-  private readonly _autoReset?: Schedule;
-  private readonly _notification?: NotificationManager;
-  private readonly _limiter?: Limiter;
-  private readonly _syncSchedule?: Schedule;
+  private readonly sensor?: SensorAddon;
+
+  private readonly triggerSchedule?: Schedule;
+  private readonly resetSchedule?: Schedule;
+  private readonly notification?: NotificationManager;
+  private readonly limiter?: Limiter;
+  private readonly syncSchedule?: Schedule;
 
   private readonly execAsync = promisify(exec);
 
@@ -91,20 +91,20 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
       this.sensor = SensorAddon.new(sensorDependency, this.recordHistory.bind(this), dependency.config.sensor);
     }
 
-    this._schedule = Schedule.new(this.addonDependency, dependency.config.schedule, strings.schedule, 'Schedule', this.autoTrigger.bind(this));
+    this.triggerSchedule = Schedule.new(this.addonDependency, dependency.config.schedule, strings.schedule, 'Schedule', this.autoTrigger.bind(this));
 
-    this._autoReset = Schedule.new(this.addonDependency, dependency.config.autoReset, strings.autoReset, 'AutoReset', this.autoReset.bind(this));
+    this.resetSchedule = Schedule.new(this.addonDependency, dependency.config.autoReset, strings.autoReset, 'AutoReset', this.autoReset.bind(this));
 
-    this._notification = NotificationManager.new(this.addonDependency, dependency.config.notification);
+    this.notification = NotificationManager.new(this.addonDependency, dependency.config.notification);
 
-    this._limiter = Limiter.new(this.addonDependency, dependency.config.limiter);
+    this.limiter = Limiter.new(this.addonDependency, dependency.config.limiter);
 
     if (dependency.config.commandSync !== undefined && assert(dependency.log, dependency.config.name, dependency.config, 'syncSchedule')) {
-      this._syncSchedule = Schedule.new(this.addonDependency, dependency.config.syncSchedule, strings.syncSchedule, 'SyncSchedule', this.onSync.bind(this));
+      this.syncSchedule = Schedule.new(this.addonDependency, dependency.config.syncSchedule, strings.syncSchedule, 'SyncSchedule', this.onSync.bind(this));
     }
 
     dependency.conditionManager.register(name, this.identifier, dependency.config.conditions,
-      this.autoTrigger.bind(this), this._autoReset ? undefined : this.autoReset.bind(this), dependency.config.disableLogging === true);
+      this.autoTrigger.bind(this), this.resetSchedule ? undefined : this.autoReset.bind(this), dependency.config.disableLogging === true);
 
 
     if (dependency.protocol !== Protocol.HomeKit) {
@@ -226,10 +226,10 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
   }
 
   public teardown() {
-    this._schedule?.teardown();
-    this._autoReset?.teardown();
-    this._limiter?.teardown();
-    this._syncSchedule?.teardown();
+    this.triggerSchedule?.teardown();
+    this.resetSchedule?.teardown();
+    this.limiter?.teardown();
+    this.syncSchedule?.teardown();
   }
 
   protected ifHomeKit(perform: () => (void)) {
@@ -320,21 +320,21 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
   }
 
   protected setAutoResetTimeout(rawTime: number, units: TimeUnits) {
-    this._autoReset?.setTimeout(rawTime, units);
+    this.resetSchedule?.setTimeout(rawTime, units);
   }
 
   protected onTriggered(stateChanged: boolean = true) {
 
-    const delay = this._autoReset?.startTimeout();
+    const delay = this.resetSchedule?.startTimeout();
     if (delay !== undefined) {
       this.onTimerStarted(delay);
     }
 
     if (stateChanged) {
-      this._notification?.notify(NotificationType.TRIGGER);
+      this.notification?.notify(NotificationType.TRIGGER);
     }
 
-    this._limiter?.start(this.autoReset.bind(this));
+    this.limiter?.start(this.autoReset.bind(this));
 
     if (this.sensor?.behavior === SensorBehavior.MIRROR) {
       this.sensor.active = true;
@@ -347,12 +347,12 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
   protected onTimerStarted(_delay: number) {}
 
   protected onReset(stateChanged: boolean = true) {
-    this._schedule?.startTimeout();
-    this._autoReset?.cancel();
-    this._limiter?.cancel();
+    this.triggerSchedule?.startTimeout();
+    this.resetSchedule?.cancel();
+    this.limiter?.cancel();
 
     if (stateChanged) {
-      this._notification?.notify(NotificationType.RESET);
+      this.notification?.notify(NotificationType.RESET);
     }
 
     if (this.sensor?.behavior === SensorBehavior.MIRROR) {
