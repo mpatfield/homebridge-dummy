@@ -363,6 +363,7 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
   protected onAutoReset(): void {
     if (this.sensor?.behavior === SensorBehavior.TIMER) {
       this.sensor.active = true;
+      this.notification?.notify(NotificationType.SENSOR);
     }
   }
 

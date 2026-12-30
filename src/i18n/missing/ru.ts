@@ -2,6 +2,10 @@ const ru = {
 
   config: {
 
+    description: {
+      pushSensor: 'When attached sensor activates',
+    },
+
     enumNames: {
       carbonDioxideSensor:'Carbon Dioxide Sensor',
       carbonMonoxideSensor: 'Carbon Monoxide Sensor',
@@ -17,6 +21,8 @@ const ru = {
       commandInactive: 'Inactive Command',
       commandPosition: 'Position Command',
       invertPosition: 'Invert Position',
+      pushSensorText: 'Sensor Text',
+      pushSensorTitle: 'Sensor Title (Optional)',
     },
 
   },

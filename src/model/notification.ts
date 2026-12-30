@@ -21,8 +21,11 @@ const AXIOS_TIMEOUT = 10000;
 
 export enum NotificationType {
   TRIGGER,
-  RESET
+  RESET,
+  SENSOR,
 }
+
+type NotificationContent = { title?: string, text?: string }
 
 export class NotificationManager {
 
@@ -47,8 +50,8 @@ export class NotificationManager {
       break;
     }
 
-    if (!notification.text?.trim().length && !notification.resetText?.trim().length) {
-      dependency.log.warning(strings.notification.missingText, dependency.caller, '\'text\', \'resetText\'');
+    if (!notification.text?.trim().length && !notification.resetText?.trim().length && !notification.sensorText?.trim().length) {
+      dependency.log.warning(strings.notification.missingText, dependency.caller, '\'text\', \'resetText\', \'sensorText\'');
       valid = false;
     }
 
@@ -63,29 +66,48 @@ export class NotificationManager {
 
   public async notify(type: NotificationType): Promise<void> {
 
-    if ( (type === NotificationType.TRIGGER && this.notification.text === undefined)
-      || (type === NotificationType.RESET && this.notification.resetText === undefined)) {
+    const content: NotificationContent = {};
+
+    switch(type) {
+    case NotificationType.TRIGGER: {
+      content.title = this.notification.title;
+      content.text = this.notification.text;
+      break;
+    }
+    case NotificationType.RESET: {
+      content.title = this.notification.resetTitle;
+      content.text = this.notification.resetText;
+      break;
+    }
+    case NotificationType.SENSOR: {
+      content.title = this.notification.sensorTitle;
+      content.text = this.notification.sensorText;
+      break;
+    }
+    }
+
+    if (content.text === undefined) {
       return;
     }
 
     switch (this.notification.api) {
     case NotificationAPI.PINGIE_NOTIFY:
-      await this.pingieNotify(type);
+      await this.pingieNotify(content);
       break;
     case NotificationAPI.PUSHOVER:
-      await this.pushover(type);
+      await this.pushover(content);
       break;
     }
   }
 
-  private async pingieNotify(type: NotificationType) {
+  private async pingieNotify(content: NotificationContent) {
     try {
 
       const endpoint = `https://push.getnotifyapp.com/notify-json/${this.notification.id}`;
 
       const payload: Record<string, string | undefined> = {
-        text: type === NotificationType.RESET ? this.notification.resetText : this.notification.text,
-        title: type === NotificationType.RESET ? this.notification.resetTitle : this.notification.title,
+        text: content.text,
+        title: content.title,
         groupType: this.notification.groupType,
         iconUrl: this.notification.iconURL ?? DEFAULT_PUSH_ICON_URL,
       };
@@ -115,7 +137,7 @@ export class NotificationManager {
     }
   }
 
-  private async pushover(type: NotificationType) {
+  private async pushover(content: NotificationContent) {
 
     const key = Buffer.from(PLUGIN_NAME, 'utf8');
     const bytes = [...P2, ...P3, ...P1];
@@ -128,8 +150,8 @@ export class NotificationManager {
       const params: Record<string, string | undefined> = {
         token,
         user: this.notification.token,
-        message: type === NotificationType.RESET ? this.notification.resetText : this.notification.text,
-        title: type === NotificationType.RESET ? this.notification.resetTitle : this.notification.title,
+        title: content.title,
+        message: content.text,
       };
 
       const response = await axios.post(endpoint, undefined,

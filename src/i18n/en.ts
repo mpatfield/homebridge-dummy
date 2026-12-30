@@ -68,6 +68,7 @@ const en = {
       limiter: 'Restrict the total time this accessory can be set to its non-default value, for each specified period',
       notification: 'Receive a notification when accessory is set to its opposite (non-default) value. See wiki for help.',
       pushReset: 'When accessory returns to its default value',
+      pushSensor: 'When attached sensor activates',
       pushTrigger: 'When accessory is set to its opposite (non-default) value',
       random: 'Time will be randomized with the above value as a maximum',
       schedule: 'Sets the accessory to its opposite (non-default) value',
@@ -229,6 +230,8 @@ const en = {
       pushoverToken: 'User Key',
       pushResetText: 'Reset Text',
       pushResetTitle: 'Reset Title (Optional)',
+      pushSensorText: 'Sensor Text',
+      pushSensorTitle: 'Sensor Title (Optional)',
       pushTriggerText: 'Trigger Text',
       pushTriggerTitle: 'Trigger Title (Optional)',
       preset: 'Preset',
@@ -291,8 +294,8 @@ const en = {
   },
 
   notification: {
-    badAPI: '%s has invalid api %s. Must be one of: %s', // accessory name, input, list of APIs
-    missingText: '%s must have at least one of:  %s', // accessory name, list of required fields
+    badAPI: '%s notification has invalid api %s. Must be one of: %s', // accessory name, input, list of APIs
+    missingText: '%s notification must have at least one of:  %s', // accessory name, list of required fields
     pushError: '%s was unable to send push notification', // accessory name
     pushSuccess: '%s sent a push notification', // accessory name
   },

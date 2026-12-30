@@ -63,6 +63,15 @@
             "title": "${config.title.pushResetText}",
             "description": "${config.description.pushReset}"
           },
+          "sensorTitle": {
+            "type": "string",
+            "title": "${config.title.pushSensorTitle}"
+          },
+          "sensorText": {
+            "type": "string",
+            "title": "${config.title.pushSensorText}",
+            "description": "${config.description.pushSensor}"
+          },
           "groupType": {
             "type": "string"
           },
@@ -124,13 +133,25 @@
           {
             "if": {
               "properties": {
-                "title": {
+                "resetTitle": {
                 }
               },
               "required": ["resetTitle"]
             },
             "then": {
               "required": ["resetText"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "sensorTitle": {
+                }
+              },
+              "required": ["sensorTitle"]
+            },
+            "then": {
+              "required": ["sensorText"]
             }
           }
         ],
@@ -157,6 +178,18 @@
             },
             "then": {
               "required": ["resetText"]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "token": {
+                }
+              },
+              "required": ["token"]
+            },
+            "then": {
+              "required": ["sensorText"]
             }
           }
         ]
@@ -1265,7 +1298,7 @@
                       "flex-direction": "row",
                       "notitle": true,
                       "condition": {
-                        "functionBody": "return model.accessories?.[arguments[1]]?.notification?.token || model.accessories?.[arguments[1]]?.notification?.id;"
+                        "functionBody": "const n = model.accessories?.[arguments[1]]?.notification; return n?.token || n?.id;"
                       },
                       "items": [
                         {
@@ -1284,7 +1317,7 @@
                       "flex-direction": "row",
                       "notitle": true,
                       "condition": {
-                        "functionBody": "return model.accessories?.[arguments[1]]?.notification?.token || model.accessories?.[arguments[1]]?.notification?.id;"
+                        "functionBody": "const a = model.accessories?.[arguments[1]]; const n = a?.notification; return a?.type !== 'StatelessProgrammableSwitch' && (n?.token || n?.id);"
                       },
                       "items": [
                         {
@@ -1293,6 +1326,25 @@
                         },
                         {
                           "key": "accessories[].notification.resetText",
+                          "flex": "0 0 70%"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "div",
+                      "displayFlex": true,
+                      "flex-direction": "row",
+                      "notitle": true,
+                      "condition": {
+                        "functionBody": "const a = model.accessories?.[arguments[1]]; const n = a?.notification; const s = a?.sensor; return (n?.token || n?.id) && s?.behavior === 'TIMER';"
+                      },
+                      "items": [
+                        {
+                          "key": "accessories[].notification.sensorTitle",
+                          "flex": "0 0 30%"
+                        },
+                        {
+                          "key": "accessories[].notification.sensorText",
                           "flex": "0 0 70%"
                         }
                       ]

@@ -2,12 +2,14 @@
 
 All notable changes to homebridge-dummy will be documented in this file.
 
-## 2.2.0-beta.0 ()
+## 2.2.0-beta.2 ()
 
 ### Added
+- [Position Command](https://github.com/mpatfield/homebridge-dummy/wiki/Commands) for whenever the position of `Door` / `Window` / `WindowCovering` changes
 - [Invert Position](https://github.com/mpatfield/homebridge-dummy/wiki/Additional-Options#door--garagedooropener--window--windowcovering) option for `Door` / `Window` / `WindowCovering`
     - External values in [Webhooks](https://github.com/mpatfield/homebridge-dummy/wiki/Webhooks) and [Environment Variables](https://github.com/mpatfield/homebridge-dummy/wiki/Environment-Variables) will be "100 minus value", e.g. 42 -> 58
-- [Position Command](https://github.com/mpatfield/homebridge-dummy/wiki/Commands) for whenever the position of `Door` / `Window` / `WindowCovering` changes
+- Sensor-controlled [Push Notifications](https://github.com/mpatfield/homebridge-dummy/wiki/Push-Notification#pushover) for Timer Controlled Sensors
+    - Receive a notification only when sensor activates, but not when parent accessory is manually reset
 
 ### Fixed
 - [Schedule](https://github.com/mpatfield/homebridge-dummy/wiki/Schedule)/[Limiter](https://github.com/mpatfield/homebridge-dummy/wiki/Limiter) longer than ~24.8 days
