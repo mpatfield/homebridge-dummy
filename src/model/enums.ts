@@ -15,6 +15,14 @@ export enum NotificationAPI {
   PUSHOVER = 'PUSHOVER',
 }
 
+export enum NotificationPriority {
+  LOWEST = -2,
+  LOW = -1,
+  NORMAL = 0,
+  HIGH = 1,
+  HIGHEST = 2,
+}
+
 export enum ConditionOperator {
   AND = 'and',
   OR = 'or'

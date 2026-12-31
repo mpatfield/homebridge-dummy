@@ -217,7 +217,6 @@ const es = {
       pushResetTitle: 'Título de restablecimiento (Opcional)',
       pushTriggerText: 'Texto de activación',
       pushTriggerTitle: 'Título de activación (Opcional)',
-      pushoverID: 'Token de la aplicación (opcional)',
       pushoverToken: 'Clave de usuario',
       random: 'Aleatorizar',
       resetOnRestart: 'Restablecer al reiniciar',

@@ -217,7 +217,6 @@ const vi = {
       pushResetTitle: 'Tiêu đề khi đặt lại (tùy chọn)',
       pushTriggerText: 'Nội dung khi kích hoạt',
       pushTriggerTitle: 'Tiêu đề khi kích hoạt (tùy chọn)',
-      pushoverID: 'App Token (tùy chọn)',
       pushoverToken: 'User Key',
       random: 'Ngẫu nhiên',
       resetOnRestart: 'Đặt lại khi khởi động lại',

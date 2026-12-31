@@ -217,7 +217,6 @@ const el = {
       pushResetTitle: 'Τίτλος Επαναφοράς (Προαιρετικό)',
       pushTriggerText: 'Κείμενο Ενεργοποίησης',
       pushTriggerTitle: 'Τίτλος Ενεργοποίησης (Προαιρετικό)',
-      pushoverID: 'App Token (Προαιρετικό)',
       pushoverToken: 'Κλειδί Χρήστη',
       random: 'Τυχαία επιλογή',
       resetOnRestart: 'Επαναφορά κατά την Επανεκκίνηση',

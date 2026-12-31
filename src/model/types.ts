@@ -80,10 +80,13 @@ export type Notification = Assertable & {
   id: string,
   title?: string,
   text?: string,
+  priority?: number,
   resetTitle?: string,
   resetText?: string,
+  resetPriority?: number,
   sensorTitle?: string,
   sensorText?: string,
+  sensorPriority?: number,
   groupType?: string,
   iconURL?: string,
 }

@@ -217,7 +217,6 @@ const ru = {
       pushResetTitle: 'Заголовок сброса (необязательно)',
       pushTriggerText: 'Текст срабатывания',
       pushTriggerTitle: 'Заголовок срабатывания (необязательно)',
-      pushoverID: 'Токен приложения (необязательно)',
       pushoverToken: 'Ключ пользователя',
       random: 'Случайность',
       resetOnRestart: 'Сброс при перезапуске',

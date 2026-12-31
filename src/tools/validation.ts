@@ -15,10 +15,21 @@ export function assert<A extends Assertable>(log: Log, caller: string, assertabl
   return valid;
 }
 
-export function isValid(e: Record<string, unknown>, input?: string) {
+export function isValid(e: Record<string, unknown>, input?: unknown) {
   return input === undefined || Object.values(e).includes(input);
 }
 
 export function printableValues(e: Record<string, unknown>): string {
-  return Object.values(e).map(value => `'${value}'`).join(', ');
+  return Object.entries(e)
+    .filter(([key, value]) =>
+      !(typeof value === 'string'
+        && key !== ''
+        && !Number.isNaN(Number(key))),
+    )
+    .map(([, value]) =>
+      typeof value === 'number'
+        ? value.toString()
+        : `'${value}'`,
+    )
+    .join(', ');
 }

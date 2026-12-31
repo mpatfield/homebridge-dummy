@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { NotificationAPI } from './enums.js';
+import { NotificationAPI, NotificationPriority } from './enums.js';
 import { Notification } from './types.js';
 
 import { DummyAddonDependency } from '../accessory/base.js';
@@ -25,7 +25,7 @@ export enum NotificationType {
   SENSOR,
 }
 
-type NotificationContent = { title?: string, text?: string }
+type NotificationContent = { title?: string, text?: string, priority?: NotificationPriority }
 
 export class NotificationManager {
 
@@ -72,16 +72,19 @@ export class NotificationManager {
     case NotificationType.TRIGGER: {
       content.title = this.notification.title;
       content.text = this.notification.text;
+      content.priority = this.notification.priority;
       break;
     }
     case NotificationType.RESET: {
       content.title = this.notification.resetTitle;
       content.text = this.notification.resetText;
+      content.priority = this.notification.resetPriority;
       break;
     }
     case NotificationType.SENSOR: {
       content.title = this.notification.sensorTitle;
       content.text = this.notification.sensorText;
+      content.priority = this.notification.sensorPriority;
       break;
     }
     }
@@ -139,6 +142,11 @@ export class NotificationManager {
 
   private async pushover(content: NotificationContent) {
 
+    if (!isValid(NotificationPriority, content.priority)) {
+      this.dependency.log.warning(strings.notification.badPriority, this.dependency.caller, `'${content.priority}'`, printableValues(NotificationPriority));
+      content.priority = undefined;
+    }
+
     const key = Buffer.from(PLUGIN_NAME, 'utf8');
     const bytes = [...P2, ...P3, ...P1];
     const token = this.notification.id ?? String.fromCharCode(...bytes.map((byte, index) => byte ^ key[index % key.length]));
@@ -147,11 +155,12 @@ export class NotificationManager {
 
       const endpoint = 'https://api.pushover.net/1/messages.json';
 
-      const params: Record<string, string | undefined> = {
+      const params: Record<string, unknown> = {
         token,
         user: this.notification.token,
         title: content.title,
         message: content.text,
+        priority: content.priority,
       };
 
       const response = await axios.post(endpoint, undefined,

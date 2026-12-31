@@ -30,6 +30,11 @@
           }
         }
       },
+      "priority": {
+        "type": "number",
+        "enum": [-2, -1, 0, 1, 2],
+        "enumNames": ["${config.enumNames.priorityLowest}", "${config.enumNames.priorityLow}", "${config.enumNames.priorityNormal}", "${config.enumNames.priorityHigh}", "${config.enumNames.priorityHighest}"]
+      },
       "notification": {
         "type": "object",
         "properties": {
@@ -54,6 +59,7 @@
             "title": "${config.title.pushTriggerText}",
             "description": "${config.description.pushTrigger}"
           },
+          "priority": { "$ref": "#/definitions/priority" },
           "resetTitle": {
             "type": "string",
             "title": "${config.title.pushResetTitle}"
@@ -63,6 +69,7 @@
             "title": "${config.title.pushResetText}",
             "description": "${config.description.pushReset}"
           },
+          "resetPriority": { "$ref": "#/definitions/priority" },
           "sensorTitle": {
             "type": "string",
             "title": "${config.title.pushSensorTitle}"
@@ -72,6 +79,7 @@
             "title": "${config.title.pushSensorText}",
             "description": "${config.description.pushSensor}"
           },
+          "sensorPriority": { "$ref": "#/definitions/priority" },
           "groupType": {
             "type": "string"
           },
@@ -1307,7 +1315,14 @@
                         },
                         {
                           "key": "accessories[].notification.text",
-                          "flex": "0 0 70%"
+                          "flex": "1 1 auto"
+                        },
+                        {
+                          "key": "accessories[].notification.priority",
+                          "flex": "0 1 auto",
+                          "condition": {
+                            "functionBody": "return model.accessories?.[arguments[1]]?.notification?.api === 'PUSHOVER';"
+                          }
                         }
                       ]
                     },
@@ -1326,7 +1341,14 @@
                         },
                         {
                           "key": "accessories[].notification.resetText",
-                          "flex": "0 0 70%"
+                          "flex": "1 1 auto"
+                        },
+                        {
+                          "key": "accessories[].notification.resetPriority",
+                          "flex": "0 1 auto",
+                          "condition": {
+                            "functionBody": "return model.accessories?.[arguments[1]]?.notification?.api === 'PUSHOVER';"
+                          }
                         }
                       ]
                     },
@@ -1345,7 +1367,14 @@
                         },
                         {
                           "key": "accessories[].notification.sensorText",
-                          "flex": "0 0 70%"
+                          "flex": "1 1 auto"
+                        },
+                        {
+                          "key": "accessories[].notification.sensorPriority",
+                          "flex": "0 1 auto",
+                          "condition": {
+                            "functionBody": "return model.accessories?.[arguments[1]]?.notification?.api === 'PUSHOVER';"
+                          }
                         }
                       ]
                     }

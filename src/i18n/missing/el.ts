@@ -13,6 +13,11 @@ const el = {
       leakSensor: 'Leak Sensor',
       motionSensor: 'Motion Sensor',
       occupancySensor: 'Occupancy Sensor',
+      priorityLowest: 'Lowest',
+      priorityLow: 'Low',
+      priorityNormal: 'Normal',
+      priorityHigh: 'High',
+      priorityHighest: 'Emergency',
       smokeSensor: 'Smoke Sensor',
     },
 
@@ -21,10 +26,15 @@ const el = {
       commandInactive: 'Inactive Command',
       commandPosition: 'Position Command',
       invertPosition: 'Invert Position',
+      pushoverID: 'App Token (recommended)',
       pushSensorText: 'Sensor Text',
       pushSensorTitle: 'Sensor Title (Optional)',
     },
 
+  },
+
+  notification: {
+    badPriority: '%s notification has invalid priority %s. Must be one of: %s', // accessory name, input, list of priority values
   },
 
   position: {

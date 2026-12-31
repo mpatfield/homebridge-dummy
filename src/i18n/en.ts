@@ -139,6 +139,11 @@ const en = {
       outlet: 'Outlet',
       ping: 'Reachability',
       pingieNotify: 'Notify! (getnotifyapp.com)',
+      priorityLowest: 'Lowest',
+      priorityLow: 'Low',
+      priorityNormal: 'Normal',
+      priorityHigh: 'High',
+      priorityHighest: 'Emergency',
       pushover: 'Pushover (pushover.net)',
       secondly: 'Every Second',
       seconds: 'Seconds',
@@ -226,7 +231,7 @@ const en = {
       pingieID: 'Device or Group ID',
       pingieToken: 'Token',
       protocol: 'Protocol',
-      pushoverID: 'App Token (optional)',
+      pushoverID: 'App Token (recommended)',
       pushoverToken: 'User Key',
       pushResetText: 'Reset Text',
       pushResetTitle: 'Reset Title (Optional)',
@@ -295,6 +300,7 @@ const en = {
 
   notification: {
     badAPI: '%s notification has invalid api %s. Must be one of: %s', // accessory name, input, list of APIs
+    badPriority: '%s notification has invalid priority %s. Must be one of: %s', // accessory name, input, list of priority values
     missingText: '%s notification must have at least one of:  %s', // accessory name, list of required fields
     pushError: '%s was unable to send push notification', // accessory name
     pushSuccess: '%s sent a push notification', // accessory name

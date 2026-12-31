@@ -2,7 +2,10 @@
 
 All notable changes to homebridge-dummy will be documented in this file.
 
-## 2.2.0-beta.3 ()
+## 2.2.0-beta.4 ()
+
+> [!IMPORTANT]
+> If you are using Pushover notifications, it is strongly recommended that you provide your own App Token. It's easy and free to [create your own app](https://pushover.net/apps/build)! We are reaching our monthly limit and using your own App Token will help avoid disruptions.
 
 ### Added
 - [Position Command](https://github.com/mpatfield/homebridge-dummy/wiki/Commands) for whenever the position of `Door` / `Window` / `WindowCovering` changes
@@ -10,6 +13,7 @@ All notable changes to homebridge-dummy will be documented in this file.
     - External values in [Webhooks](https://github.com/mpatfield/homebridge-dummy/wiki/Webhooks) and [Environment Variables](https://github.com/mpatfield/homebridge-dummy/wiki/Environment-Variables) will be "100 minus value", e.g. 42 -> 58
 - Sensor-controlled [Push Notifications](https://github.com/mpatfield/homebridge-dummy/wiki/Push-Notification#pushover) for Timer Controlled Sensors
     - Receive a notification only when sensor activates, but not when parent accessory is manually reset
+- Pushover message [priority](https://github.com/mpatfield/homebridge-dummy/wiki/Push-Notification/_edit#json-configuration)
 
 ### Fixed
 - [Schedule](https://github.com/mpatfield/homebridge-dummy/wiki/Schedule)/[Limiter](https://github.com/mpatfield/homebridge-dummy/wiki/Limiter) longer than ~24.8 days
