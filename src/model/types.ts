@@ -81,6 +81,8 @@ export type Notification = Assertable & {
   title?: string,
   text?: string,
   priority?: number,
+  retry?: number,
+  expire?: number,
   resetTitle?: string,
   resetText?: string,
   resetPriority?: number,

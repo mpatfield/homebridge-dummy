@@ -60,6 +60,12 @@
             "description": "${config.description.pushTrigger}"
           },
           "priority": { "$ref": "#/definitions/priority" },
+          "retry": {
+            "type": "number"
+          },
+          "expire": {
+            "type": "number"
+          },
           "resetTitle": {
             "type": "string",
             "title": "${config.title.pushResetTitle}"

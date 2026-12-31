@@ -28,7 +28,13 @@ export enum NotificationType {
   SENSOR,
 }
 
-type NotificationContent = { title?: string, text?: string, priority?: NotificationPriority }
+type NotificationContent = {
+  title?: string,
+  text?: string,
+  priority?: NotificationPriority,
+  retry?: number,
+  expire?: number,
+}
 
 export class NotificationManager {
 
@@ -164,8 +170,8 @@ export class NotificationManager {
         title: content.title,
         message: content.text,
         priority: content.priority,
-        retry: content.priority === NotificationPriority.HIGHEST ? EMERGENCY_RETRY : undefined,
-        expire: content.priority === NotificationPriority.HIGHEST ? EMERGENCY_EXPIRE : undefined,
+        retry: content.priority === NotificationPriority.HIGHEST ? ( content.retry ?? EMERGENCY_RETRY ) : undefined,
+        expire: content.priority === NotificationPriority.HIGHEST ? ( content.expire ?? EMERGENCY_EXPIRE ) : undefined,
       };
 
       const response = await axios.post(endpoint, undefined,
