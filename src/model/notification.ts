@@ -19,6 +19,9 @@ const P3 = [0x59, 0x05, 0x1A, 0x1A, 0x18, 0x08, 0x1F, 0x0C, 0x1E, 0x02];
 
 const AXIOS_TIMEOUT = 10000;
 
+const EMERGENCY_RETRY = 5 * 60; // 5 minutes
+const EMERGENCY_EXPIRE = 60 * 60; // 1 hour
+
 export enum NotificationType {
   TRIGGER,
   RESET,
@@ -161,6 +164,8 @@ export class NotificationManager {
         title: content.title,
         message: content.text,
         priority: content.priority,
+        retry: content.priority === NotificationPriority.HIGHEST ? EMERGENCY_RETRY : undefined,
+        expire: content.priority === NotificationPriority.HIGHEST ? EMERGENCY_EXPIRE : undefined,
       };
 
       const response = await axios.post(endpoint, undefined,
