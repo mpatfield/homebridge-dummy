@@ -57,6 +57,7 @@ const de = {
     description: {
       autoReset: 'Returns the accessory to its default value',
       conditions: 'Set the accessory to its opposite (non-default) value when the specified conditions are met',
+      disableSynchronizationLogging: 'Suppresses routine sync command and scheduling logs while preserving state changes, manual command logs, and errors',
       fadeOut: 'Reduce brightness over a fixed duration, or decrease by 1% incrementally per each time duration',
       notification: 'Receive a notification when accessory is set to its opposite (non-default) value. See wiki for help.',
       pushReset: 'When accessory returns to its default value',
@@ -132,6 +133,7 @@ const de = {
       commandSync: 'Sync Command',
       condition: 'Condition',
       conditions: 'Trigger Conditions',
+      disableSynchronizationLogging: 'Disable Synchronization Logging',
       enableHistory: 'Enable History',
       fadeOut: 'Fade Out',
       invertPosition: 'Invert Position',
