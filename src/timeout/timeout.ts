@@ -28,6 +28,7 @@ export function getDelay(
   logStrings: DelayLogStrings | undefined = undefined,
   log: Log | undefined = undefined,
   caller: string | undefined = undefined,
+  debugLogging: boolean = false,
 ): number {
 
   let time: number;
@@ -86,7 +87,11 @@ export function getDelay(
   }
 
   if (string) {
-    log.always(string, caller, Math.round(time / divisor));
+    if (debugLogging) {
+      log.debug(string, caller, Math.round(time / divisor));
+    } else {
+      log.always(string, caller, Math.round(time / divisor));
+    }
   }
 
   return time;
@@ -124,7 +129,7 @@ export class Timeout {
   }
 
   protected getDelay(rawTime: number, units: TimeUnits, random: boolean | undefined = undefined, logStrings: DelayLogStrings | undefined = undefined): number {
-    return getDelay(rawTime, units, random, logStrings, this.disableLogging ? undefined : this.log, this.caller);
+    return getDelay(rawTime, units, random, logStrings, this.disableLogging ? undefined : this.log, this.caller, this.dependency.debugLogging === true);
   }
 
   public logIfDesired(message: string, ...parameters: (string | number)[]) {
@@ -133,6 +138,10 @@ export class Timeout {
       return;
     }
 
-    this.log.always(message, this.caller, ...parameters);
+    if (this.dependency.debugLogging) {
+      this.log.debug(message, this.caller, ...parameters);
+    } else {
+      this.log.always(message, this.caller, ...parameters);
+    }
   }
 }

@@ -48,6 +48,7 @@ export type DummyAddonDependency = {
   log: Log,
   historyEnabled: boolean,
   disableLogging: boolean,
+  debugLogging?: boolean,
 }
 
 export type OnRecordHistory = (type: HistoryType, entry: HistoryEntry, updateLastActivation: boolean) => void
@@ -100,7 +101,8 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
     this.limiter = Limiter.new(this.addonDependency, dependency.config.limiter);
 
     if (dependency.config.commandSync !== undefined && assert(dependency.log, dependency.config.name, dependency.config, 'syncSchedule')) {
-      this.syncSchedule = Schedule.new(this.addonDependency, dependency.config.syncSchedule, strings.syncSchedule, 'SyncSchedule', this.onSync.bind(this));
+      const syncDependency = { ...this.addonDependency, debugLogging: dependency.config.disableSynchronizationLogging === true };
+      this.syncSchedule = Schedule.new(syncDependency, dependency.config.syncSchedule, strings.syncSchedule, 'SyncSchedule', this.onSync.bind(this));
     }
 
     dependency.conditionManager.register(name, this.identifier, dependency.config.conditions,
@@ -367,7 +369,13 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
     }
   }
 
-  protected async executeCommand(command: string, envOverrides: { [K in CharacteristicKey]?: CharacteristicValue } = {}): Promise<string | undefined> {
+  protected async executeCommand(
+    command: string,
+    envOverrides: { [K in CharacteristicKey]?: CharacteristicValue } = {},
+    isSync: boolean = false,
+  ): Promise<string | undefined> {
+
+    const logExecuted = isSync ? this.logSyncIfDesired.bind(this) : this.logIfDesired.bind(this);
 
     const propertiesEnv = Storage.copy().reduce((accumulator, [identifier, values]) => {
       values.forEach(([key, value]) => {
@@ -395,7 +403,7 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
       }
 
       const output = result.stdout ? result.stdout.trim() : '';
-      this.logIfDesired(`${strings.command.executed}: %s\n%s`, command, output);
+      logExecuted(`${strings.command.executed}: %s\n%s`, command, output);
 
       return output;
 
@@ -414,7 +422,7 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
 
       if (exitCode === 0) {
         if (output) {
-          this.logIfDesired(`${strings.command.executed}: %s\n%s`, command, output);
+          logExecuted(`${strings.command.executed}: %s\n%s`, command, output);
         }
       } else {
         this.log.error(`${strings.command.error}: %s (%s)`, this.displayName, command, exitCode, error ? `\n${error}` : undefined);
@@ -428,7 +436,7 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
       throw new Error(`Trying to run ${this.onSync.name} without a sync command`);
     }
 
-    const result = await this.executeCommand(this.config.commandSync);
+    const result = await this.executeCommand(this.config.commandSync, {}, true);
     if (!result) {
       this.log.error(strings.command.badSyncCommand, this.displayName);
       return;
@@ -487,5 +495,18 @@ export abstract class DummyAccessory<C extends DummyConfig> implements MatterAcc
     }
 
     this.log.always(message, this.displayName, ...parameters);
+  }
+
+  private logSyncIfDesired(message: string, ...parameters: (string | number)[]) {
+
+    if (this.config.disableLogging) {
+      return;
+    }
+
+    if (this.config.disableSynchronizationLogging) {
+      this.log.debug(message, this.displayName, ...parameters);
+    } else {
+      this.log.always(message, this.displayName, ...parameters);
+    }
   }
 }

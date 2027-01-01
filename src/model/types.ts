@@ -153,6 +153,7 @@ export type DummyConfig = {
   enableWebhook?: boolean,
   enableHistory?: boolean,
   disableLogging?: boolean,
+  disableSynchronizationLogging?: boolean,
   commandSync?: string,
   syncSchedule?: ScheduleConfig,
 }

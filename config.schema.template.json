@@ -729,6 +729,11 @@
               "type": "boolean",
               "title": "${config.title.disableLogging}"
             },
+            "disableSynchronizationLogging": {
+              "type": "boolean",
+              "title": "${config.title.disableSynchronizationLogging}",
+              "description": "${config.description.disableSynchronizationLogging}"
+            },
             "enableHistory": {
               "type": "boolean",
               "title": "${config.title.enableHistory}"
@@ -1659,6 +1664,12 @@
                       }
                     }
                   ]
+                },
+                {
+                  "key": "accessories[].disableSynchronizationLogging",
+                  "condition": {
+                    "functionBody": "return model.accessories?.[arguments[1]]?.commandSync !== undefined && model.accessories?.[arguments[1]]?.disableLogging !== true"
+                  }
                 }
               ]
             }

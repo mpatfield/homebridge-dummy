@@ -31,6 +31,10 @@ export class Log {
     this.logger.success(message, ...parameters);
   }
 
+  public debug(message: string, ...parameters: any[]) {
+    this.logger.debug(message, ...parameters);
+  }
+
   public ifVerbose(message: string, ...parameters: any[]): void;
   public ifVerbose(level: LogType, message: string, ...parameters: any[]): void;
   public ifVerbose(levelOrMessage: LogType | string, ...rest: any[]) {

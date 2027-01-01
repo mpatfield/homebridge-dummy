@@ -3,6 +3,7 @@ const vi = {
   config: {
 
     description: {
+      disableSynchronizationLogging: 'Suppresses routine sync command and scheduling logs while preserving state changes, manual command logs, and errors',
       pushSensor: 'When attached sensor activates',
     },
 
@@ -25,6 +26,7 @@ const vi = {
       commandActive: 'Active Command',
       commandInactive: 'Inactive Command',
       commandPosition: 'Position Command',
+      disableSynchronizationLogging: 'Disable Synchronization Logging',
       invertPosition: 'Invert Position',
       pushoverID: 'App Token (recommended)',
       pushSensorText: 'Sensor Text',
